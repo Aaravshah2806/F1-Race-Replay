@@ -4,6 +4,14 @@ A Python application for visualizing Formula 1 race telemetry and replaying race
 
 ![Race Replay Preview](./resources/preview.png)
 
+> **📌 Attribution:** This project is originally built by **[Tom Shaw](https://tomshaw.dev)**. The original source code can be found at [github.com/IAmTomShaw/f1-race-replay](https://github.com/IAmTomShaw/f1-race-replay). I've taken inspiration from his incredible work and have built upon it with my own modifications and improvements listed below.
+
+## My Changes
+
+<!-- Add your changes here as you make them -->
+
+_Coming soon — changes will be documented here as they are implemented._
+
 > **HUGE NEWS:** The telemetry stream feature is now in a usable state. See the [telemetry demo documentation](./telemetry.md) for access instructions, data format details, and usage ideas.
 
 ## Features
@@ -29,7 +37,6 @@ A Python application for visualizing Formula 1 race telemetry and replaying race
 - **Toggle Progress Bar**: **B** to hide/show progress bar
 - **Toggle Driver Names**: **L** to hide/show driver names on track
 - **Select driver/drivers**: Click to select driver or shift click to select multiple drivers
-
 
 ## Safety Car
 
@@ -60,11 +67,11 @@ The SC position computation happens in `_compute_safety_car_positions()` in `src
 }
 ```
 
-| Field | Description |
-|-------|-------------|
-| `x`, `y` | World coordinates of the SC |
-| `phase` | `"deploying"`, `"on_track"`, or `"returning"` |
-| `alpha` | Opacity value from `0.0` (invisible) to `1.0` (fully visible), used for fade in/out animation |
+| Field    | Description                                                                                   |
+| -------- | --------------------------------------------------------------------------------------------- |
+| `x`, `y` | World coordinates of the SC                                                                   |
+| `phase`  | `"deploying"`, `"on_track"`, or `"returning"`                                                 |
+| `alpha`  | Opacity value from `0.0` (invisible) to `1.0` (fully visible), used for fade in/out animation |
 
 > **Note:** If you have existing cached `.pkl` files from previous runs, you must re-run with `--refresh-data` to generate SC position data. Older cached files will simply show no Safety Car.
 
@@ -80,6 +87,7 @@ Recently added support for Qualifying session replays with telemetry visualizati
 - numpy
 
 Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -94,28 +102,32 @@ To get started with this project locally, you can follow these steps:
    ```bash
    git clone https://github.com/IAmTomShaw/f1-race-replay
     cd f1-race-replay
-    ```
+   ```
 2. **Create a Virtual Environment:**
-    This process differs based on your operating system.
-    - On macOS/Linux:
-      ```bash
-      python3 -m venv venv
-      source venv/bin/activate
-      ```
-    - On Windows:
-      ```bash
-      python -m venv venv
-      .\venv\Scripts\activate
-      ```
+   This process differs based on your operating system.
+   - On macOS/Linux:
+     ```bash
+     python3 -m venv venv
+     source venv/bin/activate
+     ```
+   - On Windows:
+     ```bash
+     python -m venv venv
+     .\venv\Scripts\activate
+     ```
 3. **Install Dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 4. **Run the Application:**
-    You can now run the application using the instructions in the Usage section below.
+   You can now run the application using the instructions in the Usage section below.
+
 ## Troubleshooting
+
 If the pull data proccess fails, run:
+
 ```bash
 pip install --upgrade fastf1
 ```
@@ -123,6 +135,7 @@ pip install --upgrade fastf1
 ## Usage
 
 **DEFAULT GUI MENU:** To use the new GUI menu system, you can simply run:
+
 ```bash
 python main.py
 ```
@@ -132,6 +145,7 @@ python main.py
 This will open a graphical interface where you can select the year and round of the race weekend you want to replay. This is still a new feature, so please report any issues you encounter.
 
 **OPTIONAL CLI MENU:** To use the CLI menu system, you can simply run:
+
 ```bash
 python main.py --cli
 ```
@@ -143,21 +157,25 @@ This will prompt you with series of questions and a list of options to make your
 If you would already know the year and round number of the session you would like to watch, you run the commands directly as follows:
 
 Run the main script and specify the year and round:
+
 ```bash
 python main.py --viewer --year 2025 --round 12
 ```
 
 To run without HUD:
+
 ```bash
 python main.py --viewer --year 2025 --round 12 --no-hud
 ```
 
 To run a Sprint session (if the event has one), add `--sprint`:
+
 ```bash
 python main.py --viewer --year 2025 --round 12 --sprint
 ```
 
 The application will load a pre-computed telemetry dataset if you have run it before for the same event. To force re-computation of telemetry data, use the `--refresh-data` flag:
+
 ```bash
 python main.py --viewer --year 2025 --round 12 --refresh-data
 ```
@@ -165,11 +183,13 @@ python main.py --viewer --year 2025 --round 12 --refresh-data
 ### Qualifying Session Replay
 
 To run a Qualifying session replay, use the `--qualifying` flag:
+
 ```bash
 python main.py --viewer --year 2025 --round 12 --qualifying
 ```
 
 To run a Sprint Qualifying session (if the event has one), add `--sprint`:
+
 ```bash
 python main.py --viewer --year 2025 --round 12 --qualifying --sprint
 ```
@@ -209,7 +229,7 @@ class MyInsightWindow(PitWallWindow):
     def setup_ui(self):
         # Create your custom UI
         pass
-    
+
     def on_telemetry_data(self, data):
         # Process telemetry data
         pass
@@ -218,12 +238,14 @@ class MyInsightWindow(PitWallWindow):
 The `PitWallWindow` base class handles all telemetry stream connection logic automatically, allowing you to focus solely on your window's functionality.
 
 **Key Features:**
+
 - Automatic connection to telemetry stream
 - Built-in status bar with connection state
 - Proper cleanup on window close
 - Simple API - just implement `setup_ui()` and `on_telemetry_data()`
 
 **Documentation & Examples:**
+
 - See [docs/PitWallWindow.md](./docs/PitWallWindow.md) for complete guide
 - See [docs/InsightsMenu.md](./docs/InsightsMenu.md) for adding insights to the menu
 - Run the example: `python -m src.gui.example_pit_wall_window`
@@ -260,4 +282,4 @@ No copyright infringement intended. Formula 1 and related trademarks are the pro
 
 ---
 
-Built with ❤️ by [Tom Shaw](https://tomshaw.dev)
+Originally built with ❤️ by [Tom Shaw](https://tomshaw.dev) · Forked & enhanced by **Aarav**
